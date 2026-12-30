@@ -1,0 +1,130 @@
+:root{
+    --ink:#1b2a4a;        /* 藍色のインク */
+    --ink-soft:#3d4c6b;
+    --paper:#fcfcfa;
+    --rule:#d9dee8;       /* 罫線 */
+    --marker:#f2c94c;     /* 蛍光マーカーの黄 */
+    --marker-soft:#fdf3d7;
+    --accent:#b3402a;     /* 朱色（チェック印） */
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--paper);color:var(--ink);
+    line-height:1.85;font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  /* ヘッダー：ノートの表紙 */
+  header{border-bottom:3px double var(--ink);padding:44px 0 30px}
+  .site-name{font-size:clamp(28px,6vw,42px);font-weight:800;letter-spacing:.02em;line-height:1.3}
+  .site-name .hl{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+  .tagline{margin-top:12px;color:var(--ink-soft);max-width:38em}
+  .pr-note{
+    margin-top:18px;display:inline-block;background:var(--marker-soft);
+    border:1px solid var(--marker);border-radius:4px;
+    padding:6px 12px;font-size:13px;line-height:1.6;
+  }
+
+  /* カテゴリ索引 */
+  nav.cats{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0 4px}
+  nav.cats a{
+    text-decoration:none;font-size:14px;font-weight:700;
+    border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;background:var(--card);
+  }
+  nav.cats a:hover{background:var(--ink);color:#fff}
+
+  section{padding:34px 0 6px}
+  h2{
+    font-size:21px;font-weight:800;margin-bottom:6px;
+    border-left:6px solid var(--marker);padding-left:10px;line-height:1.4;
+  }
+  .section-lead{color:var(--ink-soft);font-size:14.5px;margin-bottom:16px;max-width:42em}
+
+  /* 記事リスト：仕事道具の台帳 */
+  ol.articles{list-style:none;counter-reset:art;border-top:1px solid var(--rule)}
+  ol.articles li{border-bottom:1px solid var(--rule)}
+  ol.articles a{
+    display:flex;gap:16px;align-items:baseline;
+    padding:16px 6px;text-decoration:none;
+  }
+  ol.articles a:hover{background:var(--marker-soft)}
+  ol.articles .no{
+    counter-increment:art;flex:0 0 auto;
+    font-weight:800;color:var(--accent);font-size:15px;min-width:2.2em;
+  }
+  ol.articles .no::before{content:counter(art,decimal-leading-zero)}
+  ol.articles .body{flex:1}
+  ol.articles .title{font-weight:700;line-height:1.55;display:block}
+  ol.articles .desc{display:block;color:var(--ink-soft);font-size:14px;line-height:1.7;margin-top:2px}
+  ol.articles .cat{
+    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink-soft);
+    border:1px solid var(--rule);border-radius:4px;padding:1px 8px;background:var(--card);
+  }
+
+  /* 運営者 */
+  .profile{
+    background:var(--card);border:1.5px solid var(--ink);border-radius:10px;
+    padding:22px 24px;box-shadow:6px 6px 0 var(--marker-soft);
+  }
+  .profile .name{font-weight:800;font-size:18px}
+  .profile p{color:var(--ink-soft);font-size:15px;margin-top:6px;max-width:42em}
+  .profile ul{margin:12px 0 0 1.2em;font-size:15px;color:var(--ink-soft)}
+
+  /* 方針 */
+  .policy li{margin-left:1.2em;color:var(--ink-soft);font-size:15px}
+  .policy strong{color:var(--ink)}
+
+  footer{
+    margin-top:44px;border-top:3px double var(--ink);
+    padding:24px 0 40px;font-size:13.5px;color:var(--ink-soft);line-height:1.8;
+  }
+  footer .disclosure{color:var(--ink);font-weight:700}
+
+  @media (max-width:600px){
+    header{padding:32px 0 24px}
+    ol.articles a{gap:10px;padding:14px 2px}
+    ol.articles .cat{display:none}
+    .profile{padding:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+
+  /* 記事ページ */
+  .article-head{border-bottom:3px double var(--ink);padding:34px 0 24px}
+  .crumb{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+  .crumb a{text-decoration:none;font-weight:700}
+  .crumb a:hover{text-decoration:underline}
+  .article-cat{font-size:12px;font-weight:700;color:var(--ink-soft);border:1px solid var(--rule);border-radius:4px;padding:1px 8px;background:var(--card)}
+  .article-title{font-size:clamp(24px,5vw,34px);font-weight:800;line-height:1.45;margin-top:12px}
+  .article-lead{color:var(--ink-soft);margin-top:10px;max-width:42em}
+  article{padding:10px 0 6px}
+  article h2{margin-top:36px}
+  article h3{font-size:17px;font-weight:800;margin:24px 0 4px}
+  article p{margin:12px 0;max-width:42em}
+  article ul,article ol{margin:12px 0 12px 1.4em;max-width:42em}
+  article li{margin:4px 0}
+  ul.checklist{list-style:none;margin-left:0}
+  ul.checklist li{padding-left:1.7em;position:relative}
+  ul.checklist li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .table-wrap{overflow-x:auto;margin:16px 0}
+  table{border-collapse:collapse;width:100%;background:var(--card);font-size:14.5px}
+  th,td{border:1px solid var(--rule);padding:8px 12px;text-align:left;line-height:1.7}
+  th{background:var(--marker-soft);font-weight:800}
+  .cta{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--marker-soft);padding:18px 20px;margin:24px 0;max-width:42em}
+  .cta-target{font-weight:800;margin:0}
+  .cta-note{color:var(--ink-soft);font-size:13.5px;margin:4px 0 12px}
+  .cta-btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;border-radius:999px;padding:8px 22px}
+  a.cta-btn{text-decoration:none}
+  a.cta-btn:hover{background:var(--accent)}
+  .pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px;border-top:1px solid var(--rule);padding-top:18px;font-size:14.5px}
+  .pager a{text-decoration:none;font-weight:700}
+  .pager a:hover{text-decoration:underline}
+  .pager .next{text-align:right;margin-left:auto}
+  .pager .label{display:block;font-size:12px;color:var(--ink-soft);font-weight:700}
